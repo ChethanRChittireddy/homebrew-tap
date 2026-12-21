@@ -6,7 +6,7 @@ You need read access to both private repositories. Git uses your GitHub SSH key 
 
 ## Install
 
-Install Homebrew and GitHub CLI first. Sign in with `gh auth login` if needed.
+Install Homebrew and run `brew install gh` first. Sign in with `gh auth login` if needed.
 
 ```sh
 brew tap chethanrchittireddy/tap git@github.com:ChethanRChittireddy/homebrew-tap.git

@@ -10,7 +10,7 @@ cask "donowall" do
 
     def _fetch(url:, resolved_url:, timeout:)
       tag, asset = url.split("/").last(2)
-      system_command! "gh", args: ["release", "download", tag,
+      system_command! (HOMEBREW_PREFIX/"bin/gh").to_s, args: ["release", "download", tag,
                                    "--repo", "ChethanRChittireddy/DonoWall",
                                    "--pattern", asset, "--output", temporary_path.to_s, "--clobber"],
                             timeout: timeout
@@ -24,7 +24,7 @@ cask "donowall" do
   homepage "https://github.com/ChethanRChittireddy/DonoWall"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "DonoWall.app"
 
