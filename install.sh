@@ -11,20 +11,24 @@ esac
 cask=chethanrchittireddy/tap/donowall
 repo=ChethanRChittireddy/DonoWall
 interactive=0
-brick='' accent='' reset='' dim=''
+top='' brick='' base='' accent='' reset='' dim=''
 if [[ -t 1 && ${TERM:-dumb} != dumb ]]; then
   interactive=1
   if [[ -z ${NO_COLOR+x} ]]; then
-    brick=$'\033[38;5;167m'
+    top=$'\033[38;5;209m'
+    brick=$'\033[38;5;203m'
+    base=$'\033[38;5;167m'
     if [[ ${COLORTERM:-} == truecolor || ${COLORTERM:-} == 24bit ]]; then
-      brick=$'\033[38;2;210;89;66m'
+      top=$'\033[38;2;255;128;85m'
+      brick=$'\033[38;2;244;98;69m'
+      base=$'\033[38;2;215;66;47m'
     fi
     accent=$'\033[38;5;111m'
     dim=$'\033[2m'
     reset=$'\033[0m'
   fi
-  printf '\n  %s▆▆▆ ▆▆▆ ▆▆▆%s  DonoWall\n  %s▆ ▆▆▆ ▆▆▆ ▆%s  %sPrivate preview%s\n  %s▆▆▆ ▆▆▆ ▆▆▆%s\n\n' \
-    "$brick" "$reset" "$brick" "$reset" "$dim" "$reset" "$brick" "$reset"
+  printf '\n  %s▆▆▆▆▆ ▆▆▆▆▆%s  DonoWall\n  %s▆▆ ▆▆▆▆▆ ▆▆%s  %sPrivate preview%s\n  %s▆▆▆▆▆ ▆▆▆▆▆%s\n\n' \
+    "$top" "$reset" "$brick" "$reset" "$dim" "$reset" "$base" "$reset"
 else
   echo "DonoWall · Private preview"
 fi
