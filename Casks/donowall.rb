@@ -1,6 +1,6 @@
 cask "donowall" do
-  version "0.1.1"
-  sha256 "075e74f89328a2000b467d690d4b75062031ddf85541ffaaafdc8e1010411cca"
+  version "0.1.2"
+  sha256 "b16dbcb70d95d8cf4207ebe2b47914578fd73eb23e82045f3677b2988c3aeef7"
 
   url "https://github.com/ChethanRChittireddy/DonoWall/releases/download/v#{version}/DonoWall-#{version}-arm64.zip"
   name "DonoWall"
