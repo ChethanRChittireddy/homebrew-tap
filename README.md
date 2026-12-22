@@ -15,13 +15,14 @@ brew install --cask chethanrchittireddy/tap/donowall
 
 ## Optional terminal installer
 
-After tapping, run this instead of the install command above for a brick-wall banner and animated checks. Homebrew still handles installation, upgrades and prompts.
+After tapping, use the same command in Fish, Nushell, Bash and Zsh. If Homebrew asks for trust, run `brew trust --command chethanrchittireddy/tap/donowall` once to allow just this command. Homebrew handles installation, upgrades and prompts.
 
 ```sh
-"$(brew --repo chethanrchittireddy/tap)/install.sh"
+brew donowall --check
+brew donowall
 ```
 
-Append `--check` to inspect release access and an existing app without installing or upgrading. The installer checks the default `/Applications` location. A failed Gatekeeper assessment returns a nonzero status even if installation succeeded. The installer never launches the app. Set `NO_COLOR=1` to disable color. Redirected output omits the animation.
+Use `brew donowall --check` to inspect release access and an existing app without installing or upgrading. The installer checks the default `/Applications` location. A failed Gatekeeper assessment returns a nonzero status even if installation succeeded. The installer never launches the app. Set `NO_COLOR=1` to disable color. Redirected output omits the animation.
 
 ## Update
 
