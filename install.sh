@@ -27,10 +27,10 @@ if [[ -t 1 && ${TERM:-dumb} != dumb ]]; then
     dim=$'\033[2m'
     reset=$'\033[0m'
   fi
-  printf '\n  %s▆▆▆▆▆ ▆▆▆▆▆%s  DonoWall\n  %s▆▆ ▆▆▆▆▆ ▆▆%s  %sPrivate preview%s\n  %s▆▆▆▆▆ ▆▆▆▆▆%s\n\n' \
+  printf '\n  %s▆▆▆▆▆ ▆▆▆▆▆%s  DonoWall\n  %s▆▆ ▆▆▆▆▆ ▆▆%s  %sMac preview%s\n  %s▆▆▆▆▆ ▆▆▆▆▆%s\n\n' \
     "$top" "$reset" "$brick" "$reset" "$dim" "$reset" "$base" "$reset"
 else
-  echo "DonoWall · Private preview"
+  echo "DonoWall · Mac preview"
 fi
 fail() { printf '  ! %s\n' "$*" >&2; exit 1; }
 work=$(mktemp -d)
@@ -67,11 +67,10 @@ step() {
 [[ $(uname -m) == arm64 && $(uname -s) == Darwin ]] || fail "Use an Apple silicon Mac."
 [[ $(sw_vers -productVersion | cut -d. -f1) -ge 14 ]] || fail "Requires macOS 14 or later."
 command -v brew >/dev/null || fail "Install Homebrew first."
-gh="$(brew --prefix)/bin/gh"
-[[ -x "$gh" ]] || fail "Run brew install gh, then gh auth login."
 step "Homebrew tap" brew info --cask --json=v2 "$cask"
 version=$(plutil -extract casks.0.version raw "$work/out")
-step "Private release $version" "$gh" release view "v$version" --repo "$repo" --json tagName
+step "Release $version" /usr/bin/curl -fsSIL --max-time 30 -o /dev/null \
+  "https://github.com/$repo/releases/download/v$version/DonoWall-$version-arm64.zip"
 if (( ! check )); then
   if brew list --cask --versions donowall >/dev/null 2>&1; then
     brew upgrade --cask "$cask"
