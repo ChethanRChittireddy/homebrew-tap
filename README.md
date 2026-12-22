@@ -3,7 +3,7 @@
 [Download DonoWall](https://github.com/ChethanRChittireddy/DonoWall/releases) or install with [Homebrew](https://brew.sh) on an Apple silicon Mac running macOS 14 or later. No GitHub sign-in is needed.
 
 > [!IMPORTANT]
-> Version 0.1.1 is development-signed and unnotarized. Gatekeeper may block launch. You can also [build from source](https://github.com/ChethanRChittireddy/DonoWall/blob/main/GUIDE.md#run-from-source-on-mac).
+> Version 0.1.2 is development-signed and unnotarized. Gatekeeper may block launch. You can also [build from source](https://github.com/ChethanRChittireddy/DonoWall/blob/main/GUIDE.md#run-from-source-on-mac).
 
 ## Install
 
